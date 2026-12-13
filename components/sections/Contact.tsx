@@ -15,6 +15,7 @@ export function Contact({ lang }: { lang: Lang }) {
   const rows = [
     { key: "github", href: site.links.github },
     { key: "instagram", href: site.links.instagram },
+    { key: "hire", href: site.links.hire },
   ];
 
   return (

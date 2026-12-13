@@ -31,11 +31,11 @@ export const offscreen: {
     icon: "bubble",
   },
   {
-    title: { en: "Music", mn: "Хөгжим" },
+    title: { en: "Music & guitar", mn: "Хөгжим, гитар" },
     text: {
-      en: "Always on while coding.",
-      mn: "Код бичихэд үргэлж асаалттай.",
-    }, // TODO: add genres
+      en: "The Weeknd and Joji on loop while I code. Now learning guitar on a friend's, so I can play them too.",
+      mn: "Код бичихдээ The Weeknd, Joji-г тасралтгүй сонсдог. Одоо найзынхаа гитар дээр сурч байна, өөрөө тоглодог болохын тулд.",
+    },
     icon: "note",
   },
 ];

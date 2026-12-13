@@ -19,6 +19,8 @@ export const site = {
   links: {
     github: "https://github.com/turuuzbi",
     instagram: "https://www.instagram.com/turuk_ii",
+    // Client site with prices and how I work.
+    hire: "https://turuu-dev.vercel.app",
   },
   openToWork: true,
   copyrightYear: 2026,

@@ -93,6 +93,14 @@ export function Hero({ lang }: { lang: Lang }) {
             <Button href="#contact" variant="outline">
               {tr(t.ctaContact, lang)}
             </Button>
+            <Button
+              href={site.links.hire}
+              variant="outline"
+              external={{ newTabLabel: tr(ui.projects.opensInNewTab, lang) }}
+            >
+              {tr(t.ctaHire, lang)}
+              <PixelIcon name="arrowUpRight" className="h-2.5 w-auto" />
+            </Button>
           </div>
         </div>
       </div>

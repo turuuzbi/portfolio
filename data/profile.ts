@@ -2,8 +2,8 @@ import type { Localized } from "@/lib/i18n";
 
 export const profile = {
   bio: {
-    en: "Started with games, stayed for the code. Pinecone Academy's full-stack program taught me to ship fast with a team: I led three people across two projects, from database schema to deploy. Now looking for a team where I can level up and ship real products.",
-    mn: "Тоглоомоос эхэлж, кодонд үлдсэн. Pinecone Academy-ийн full-stack хөтөлбөр надад багаараа хурдан бүтээж гаргахыг сургасан: хоёр төсөл дээр гурван хүнтэй багийг database schema-аас deploy хүртэл ахалсан. Одоо level up хийж, бодит бүтээгдэхүүн гаргах багаа хайж байна.",
+    en: "I got into computers through games, and at some point I wanted to make things instead of only playing them. Pinecone Academy's full-stack program is where it clicked: I led a team of three across two projects, from the database schema to the deploy. Since then I've been shipping my own things, like Manga Yume with my relative, and building sites for businesses in UB. Mongolian is my first language and my English is IELTS 8, so I'm happy working with people anywhere.",
+    mn: "Компьютерт тоглоомоор дамжиж орсон, тэгээд нэг мэдэхэд зөвхөн тоглох биш өөрөө юм бүтээмээр болсон. Pinecone Academy-ийн full-stack хөтөлбөр дээр бүх зүйл ойлгомжтой болсон: хоёр төсөл дээр гурван хүнтэй багийг database schema-аас deploy хүртэл ахалсан. Түүнээс хойш хамаатантайгаа хийсэн Manga Yume шиг өөрийн төслүүдээ гаргаж, УБ-ын бизнесүүдэд сайт хийж байна. Монгол хэл төрөлх, англи хэл IELTS 8, тиймээс хаана ч байгаа хүнтэй хамтарч ажиллахад бэлэн.",
   } as Localized,
 
   // Character sheet rows
@@ -29,8 +29,14 @@ export const profile = {
         mn: "Монгол (төрөлх), Англи (IELTS 8)",
       },
     },
-    { key: "HP", value: { en: "Powered by caffeine", mn: "Кофеины хүчээр" } },
-    { key: "MP", value: { en: "Music on loop", mn: "Хөгжим тасралтгүй" } },
+    {
+      key: "Mount",
+      value: { en: "Fixed gear, any season", mn: "Fixed gear, ямар ч улиралд" },
+    },
+    {
+      key: "BGM",
+      value: { en: "The Weeknd and Joji", mn: "The Weeknd, Joji" },
+    },
   ] satisfies { key: string; value: Localized }[],
 
   // Attribute bars, 0–10. Playful, not a skill audit.

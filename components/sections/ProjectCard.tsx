@@ -170,7 +170,7 @@ function Screenshot({ project, lang }: { project: Project; lang: Lang }) {
         <GlitchText text={tr(ui.projects.noSignal, lang)} always />
       </p>
       <p className="relative font-mono text-[0.7rem] uppercase tracking-widest text-muted">
-        TODO: /public/projects/{project.slug}.png
+        {tr(ui.projects.screenshotSoon, lang)}
       </p>
     </div>
   );

@@ -23,15 +23,16 @@ export const ui = {
     ],
     eyebrow: { en: "Player 1", mn: "Тоглогч 1" },
     tagline: {
-      en: "Full-stack dev. Gamer. Builds things that ship.",
-      mn: "Full-stack хөгжүүлэгч. Геймер. Санааг бодит бүтээгдэхүүн болгодог.",
+      en: "Started with games. Stayed for the code.",
+      mn: "Тоглоомоос эхэлсэн. Кодонд үлдсэн.",
     },
     intro: {
-      en: "Junior full-stack developer from Ulaanbaatar. Pinecone Academy grad, led a team of three across two projects. Open to roles in Mongolia, remote and freelance.",
-      mn: "Улаанбаатарын junior full-stack хөгжүүлэгч. Pinecone Academy төгссөн, хоёр төсөл дээр гурван хүнтэй багийг ахалсан. Монгол дахь ажлын байр, remote болон freelance ажилд нээлттэй.",
+      en: "Full-stack developer in Ulaanbaatar. I build and run Manga Yume, where 1,700 people read manga, and I make websites for businesses here and abroad. This is the long version of me, game hours included.",
+      mn: "Улаанбаатарт амьдардаг full-stack хөгжүүлэгч. 1,700 хүн манга уншдаг Manga Yume-г бүтээж, ажиллуулдаг, мөн дотоод, гадаадын бизнесүүдэд вэбсайт хийдэг. Энэ бол миний урт хувилбар, тоглосон цагууд ч багтсан.",
     },
     ctaWork: { en: "View work", mn: "Төслүүд үзэх" },
     ctaContact: { en: "Contact", mn: "Холбогдох" },
+    ctaHire: { en: "Hire me", mn: "Ажил захиалах" },
     pressStart: { en: "Press start", mn: "Start дар" },
   },
 
@@ -96,8 +97,8 @@ export const ui = {
     label: { en: "06 // Contact", mn: "06 // Холбоо" },
     title: { en: "Start a co-op", mn: "Хамтдаа тоглоё" },
     intro: {
-      en: "Hiring in Ulaanbaatar, building something remote, or need a freelancer who ships? Send a message.",
-      mn: "Улаанбаатарт хөгжүүлэгч хайж байна уу, remote баг бүрдүүлж байна уу, эсвэл хийснээ дуусгадаг freelancer хэрэгтэй юу? Зурвас үлдээгээрэй.",
+      en: "Hiring in Ulaanbaatar, building something remote, or just want to talk CS? Send me a message. If you need a site built, the hire link has my prices and how I work.",
+      mn: "Улаанбаатарт хөгжүүлэгч хайж байна уу, remote баг бүрдүүлж байна уу, эсвэл зүгээр CS-ийн талаар ярилцмаар байна уу? Надад зурвас үлдээгээрэй. Сайт хийлгэх бол hire холбоос дээр үнэ, ажлын явц маань бий.",
     },
     command: "contact --list",
     copy: { en: "Copy", mn: "Хуулах" },

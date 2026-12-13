@@ -20,7 +20,7 @@ export function Projects({ lang }: { lang: Lang }) {
           label={tr(t.label, lang)}
           title={tr(t.title, lang)}
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p) => (
             <div
               key={p.slug}

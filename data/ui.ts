@@ -33,6 +33,7 @@ export const ui = {
     ctaWork: { en: "View work", mn: "Төслүүд үзэх" },
     ctaContact: { en: "Contact", mn: "Холбогдох" },
     ctaHire: { en: "Hire me", mn: "Ажил захиалах" },
+    menuLabel: { en: "Start menu", mn: "Эхлэх цэс" },
     pressStart: { en: "Press start", mn: "Start дар" },
   },
 

@@ -2,112 +2,99 @@ import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import { ui } from "@/data/ui";
 import { tr, type Lang } from "@/lib/i18n";
-import { Terminal } from "@/components/effects/Terminal";
-import { Button } from "@/components/ui/Button";
-import { GlitchText } from "@/components/ui/GlitchText";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 
-const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
+/**
+ * Menu-screen hero: color-shifting sky, slow rays, a wavy swinging title and
+ * a tilted menu. All motion stops under prefers-reduced-motion.
+ */
 export function Hero({ lang }: { lang: Lang }) {
   const t = ui.hero;
+  const newTab = tr(ui.projects.opensInNewTab, lang);
+  const menu = [
+    { href: "#work", label: tr(t.ctaWork, lang) },
+    { href: "#contact", label: tr(t.ctaContact, lang) },
+    { href: site.links.hire, label: tr(t.ctaHire, lang), external: true },
+  ];
+
   return (
     <section
       id="top"
       data-accent="pink"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[calc(100svh-3.5rem)] flex-col overflow-hidden"
+      className="hm-hero relative isolate flex min-h-[calc(88svh-3.5rem)] flex-col overflow-hidden"
     >
-      <div aria-hidden className="floor -z-10" />
+      <div aria-hidden className="hm-sky -z-20" />
+      <div aria-hidden className="hm-rays -z-10" />
+      <div aria-hidden className="hm-shade -z-10" />
 
-      <div className="container-page grid flex-1 content-center gap-x-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div
-          aria-hidden
-          className="mb-10 w-full max-w-sm self-start border-(length:--bw) border-surface-3 bg-surface-1/80 sm:mb-14 lg:col-start-2 lg:row-start-1 lg:mt-4 lg:mb-0"
-        >
-          <p className="flex items-center justify-between border-b-(length:--bw) border-surface-3 px-3 py-1.5 font-pixel text-[0.65rem] uppercase tracking-widest text-muted">
-            <span>~/turuu</span>
-            <span className="flex gap-1.5">
-              <span className="size-2 bg-surface-3" />
-              <span className="size-2 bg-surface-3" />
-              <span className="size-2 bg-accent" />
-            </span>
-          </p>
-          <Terminal
-            lines={t.terminal.map((line) => tr(line, lang))}
-            className="px-3 py-3 font-mono text-xs leading-relaxed sm:text-sm"
-          />
-        </div>
-
-        <div className="lg:col-start-1 lg:row-start-1">
-          <p className="mb-4 inline-flex w-fit -skew-x-12 bg-accent px-3 py-1 font-pixel text-xs uppercase tracking-[0.35em] text-on-accent sm:text-sm">
-            <span className="skew-x-12">{tr(t.eyebrow, lang)}</span>
-          </p>
-
-          <h1
-            id="hero-title"
-            className="neon-title text-[clamp(4.5rem,24vw,12.5rem)] lg:text-[clamp(4.5rem,13vw,12.5rem)] leading-[0.85] tracking-tight"
-          >
-            <GlitchText text={site.name} />
-          </h1>
-
-          <p className="mt-5 font-pixel text-xs uppercase tracking-[0.25em] text-muted sm:text-sm">
-            <span
-              lang="mn"
-              className="font-mono text-sm tracking-normal text-fg normal-case sm:text-base"
-            >
+      <div className="container-page grid flex-1 content-center gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center">
+        <div>
+          <p className="hm-tilt mb-6 inline-flex w-fit bg-bg px-3 py-1 font-pixel text-xs uppercase tracking-[0.3em] text-fg sm:text-sm">
+            <span lang="mn" className="mr-3 font-mono normal-case tracking-normal text-pink">
               {site.nameNative}
             </span>
-            <span aria-hidden className="mx-3 text-accent-text">
-              {"//"}
-            </span>
             {tr(site.role, lang)}
-            <span aria-hidden className="mx-3 text-accent-text">
+            <span aria-hidden className="mx-3 text-pink">
               {"//"}
             </span>
             {tr(site.location, lang)}
           </p>
 
-          <p
-            className="cut-in mt-10 max-w-3xl font-pixel text-xl uppercase leading-snug text-fg sm:text-3xl"
-            style={delay(250)}
-          >
+          <h1 id="hero-title" className="hm-swing w-fit">
+            <span className="sr-only">{site.name}</span>
+            <span
+              aria-hidden
+              className="hm-title block text-[clamp(4.5rem,22vw,12rem)] leading-[0.9] lg:text-[clamp(4.5rem,12vw,12rem)]"
+            >
+              {Array.from(site.name).map((ch, i) => (
+                <span key={i} className="hm-letter" style={vars({ "--i": i })}>
+                  {ch}
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <p className="hm-tilt-r mt-8 w-fit bg-pink px-3 py-1.5 font-pixel text-lg uppercase text-bg sm:text-2xl">
             {tr(t.tagline, lang)}
           </p>
 
-          <p
-            className="cut-in mt-5 max-w-xl text-sm text-muted sm:text-base"
-            style={delay(400)}
-          >
+          <p className="mt-6 max-w-xl border-l-(length:--bw-thick) border-pink bg-bg/85 px-4 py-3 text-sm text-fg sm:text-base">
             {tr(t.intro, lang)}
           </p>
-
-          <div
-            className="cut-in mt-10 flex flex-wrap items-center gap-5"
-            style={delay(550)}
-          >
-            <Button href="#work">
-              <PixelIcon name="play" className="h-3 w-auto" />
-              {tr(t.ctaWork, lang)}
-            </Button>
-            <Button href="#contact" variant="outline">
-              {tr(t.ctaContact, lang)}
-            </Button>
-            <Button
-              href={site.links.hire}
-              variant="outline"
-              external={{ newTabLabel: tr(ui.projects.opensInNewTab, lang) }}
-            >
-              {tr(t.ctaHire, lang)}
-              <PixelIcon name="arrowUpRight" className="h-2.5 w-auto" />
-            </Button>
-          </div>
         </div>
+
+        <nav aria-label={tr(t.menuLabel, lang)} className="lg:justify-self-end">
+          <ul className="flex flex-col gap-3">
+            {menu.map((item, i) => (
+              <li key={item.href} className="hm-menu-item" style={vars({ "--i": i })}>
+                <a
+                  href={item.href}
+                  className="hm-menu-link inline-flex items-center gap-3 font-pixel text-2xl uppercase sm:text-3xl"
+                  {...(item.external && { target: "_blank", rel: "noopener noreferrer" })}
+                >
+                  <span aria-hidden className="hm-menu-arrow">
+                    <PixelIcon name="play" className="h-3 w-auto" />
+                  </span>
+                  {item.label}
+                  {item.external && (
+                    <>
+                      <PixelIcon name="arrowUpRight" className="h-3 w-auto" />
+                      <span className="sr-only"> {newTab}</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <p
         aria-hidden
-        className="blink container-page pb-6 text-right font-pixel text-xs uppercase tracking-[0.4em] text-accent-text"
+        className="blink container-page pb-6 text-right font-pixel text-xs uppercase tracking-[0.4em] text-fg"
       >
         ▶ {tr(t.pressStart, lang)}
       </p>

@@ -72,7 +72,7 @@ export function ProjectCard({
           >
             <GlitchText text={project.title} />
           </h3>
-          <p className="mt-3 font-pixel text-xs uppercase tracking-wider text-accent-text sm:text-sm">
+          <p className="mt-3 font-mono text-sm text-accent-text sm:text-base">
             {tr(project.tagline, lang)}
           </p>
         </div>
